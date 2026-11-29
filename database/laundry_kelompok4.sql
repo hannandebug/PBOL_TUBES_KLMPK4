@@ -298,6 +298,7 @@ CREATE TABLE IF NOT EXISTS pengaduan (
     deskripsi_pakaian TEXT NOT NULL,
     jumlah_pakaian INT UNSIGNED NOT NULL DEFAULT 1,
     uraian_kejadian TEXT NOT NULL,
+    bukti_pengaduan VARCHAR(255) NULL,
     tanggal_lapor DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     batas_waktu_penelusuran DATETIME NULL,
     hasil_penelusuran TEXT NULL,

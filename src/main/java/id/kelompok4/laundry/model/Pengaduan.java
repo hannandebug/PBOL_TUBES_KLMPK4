@@ -15,6 +15,7 @@ public class Pengaduan {
     private String deskripsiPakaian;
     private int jumlahPakaian;
     private String uraianKejadian;
+    private String buktiPengaduan;
     private Timestamp tanggalLapor;
     private Timestamp batasWaktuPenelusuran;
     private String hasilPenelusuran;
@@ -61,6 +62,9 @@ public class Pengaduan {
 
     public String getUraianKejadian() { return uraianKejadian; }
     public void setUraianKejadian(String uraianKejadian) { this.uraianKejadian = uraianKejadian; }
+
+    public String getBuktiPengaduan() { return buktiPengaduan; }
+    public void setBuktiPengaduan(String buktiPengaduan) { this.buktiPengaduan = buktiPengaduan; }
 
     public Timestamp getTanggalLapor() { return tanggalLapor; }
     public void setTanggalLapor(Timestamp tanggalLapor) { this.tanggalLapor = tanggalLapor; }

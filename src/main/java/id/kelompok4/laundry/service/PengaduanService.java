@@ -19,10 +19,19 @@ public class PengaduanService {
     private final PenyelesaianDAO penyelesaianDAO = new PenyelesaianDAO();
     private final TransaksiDAO transaksiDAO = new TransaksiDAO();
 
-    // Fitur: Pelanggan mengajukan komplain cucian
+    // Fitur: Pelanggan mengajukan komplain cucian (signature lama tetap dipertahankan)
     public Pengaduan ajukanPengaduan(Long idTransaksi, Long idPelanggan, Long idPenggunaPelapor,
                                      String jenisPengaduan, String deskripsiPakaian,
                                      int jumlahPakaian, String uraianKejadian) throws Exception {
+        return ajukanPengaduan(idTransaksi, idPelanggan, idPenggunaPelapor,
+            jenisPengaduan, deskripsiPakaian, jumlahPakaian, uraianKejadian, null);
+    }
+
+    // Fitur: Pelanggan mengajukan komplain cucian beserta bukti foto (opsional)
+    public Pengaduan ajukanPengaduan(Long idTransaksi, Long idPelanggan, Long idPenggunaPelapor,
+                                     String jenisPengaduan, String deskripsiPakaian,
+                                     int jumlahPakaian, String uraianKejadian,
+                                     String buktiPengaduan) throws Exception {
         if (idTransaksi == null) throw new IllegalArgumentException("Pilih transaksi yang bermasalah.");
         if (jenisPengaduan == null || jenisPengaduan.trim().isEmpty()) {
             throw new IllegalArgumentException("Jenis pengaduan harus dipilih (HILANG, RUSAK, atau TERTUKAR).");
@@ -54,6 +63,8 @@ public class PengaduanService {
         p.setDeskripsiPakaian(deskripsiPakaian.trim());
         p.setJumlahPakaian(jumlahPakaian);
         p.setUraianKejadian(uraianKejadian.trim());
+        p.setBuktiPengaduan(buktiPengaduan == null || buktiPengaduan.trim().isEmpty()
+            ? null : buktiPengaduan.trim());
 
         boolean sukses = pengaduanDAO.tambahPengaduan(p);
         if (!sukses) throw new SQLException("Gagal mengirimkan pengaduan.");
@@ -74,6 +85,12 @@ public class PengaduanService {
     // Fitur: Ambil Tugas Penelusuran Petugas
     public List<Pengaduan> ambilTugasPenelusuranPetugas() throws SQLException {
         return pengaduanDAO.ambilTugasPenelusuranPetugas();
+    }
+
+    // Fitur: Ambil satu pengaduan untuk dialog rincian (Kasir/Admin)
+    public Pengaduan cariPengaduanBerdasarkanId(Long idPengaduan) throws SQLException {
+        if (idPengaduan == null) return null;
+        return pengaduanDAO.cariBerdasarkanId(idPengaduan);
     }
 
     // Fitur: Tugaskan Penelusuran

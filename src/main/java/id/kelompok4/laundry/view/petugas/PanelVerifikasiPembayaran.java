@@ -266,7 +266,7 @@ public class PanelVerifikasiPembayaran extends JPanel {
 
                 String teksStruk = CetakStrukUtil.susunTeksStruk(trxSegar, bayar);
                 JTextArea ta = new JTextArea(teksStruk, 18, 38);
-                ta.setFont(TemaWarna.FONT_MONO);
+                ta.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 13));
                 ta.setEditable(false);
 
                 int cetak = JOptionPane.showOptionDialog(

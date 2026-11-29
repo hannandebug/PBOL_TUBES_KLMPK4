@@ -12,8 +12,15 @@ import id.kelompok4.laundry.view.komponen.*;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 
 // Fitur: Ajukan dan Tanggapi Pengaduan
@@ -139,6 +146,13 @@ public class PanelPengaduanPelanggan extends JPanel {
             JComboBox<String> cmbJenis = new JComboBox<>(new String[]{"HILANG", "RUSAK", "TERTUKAR"});
             JTextField txtPakaian = new JTextField(18);
             JTextField txtJumlah = new JTextField("1", 5);
+
+            // Fitur: Bukti foto opsional (disimpan sebagai array agar bisa diakses listener & saat submit)
+            JTextField txtBukti = new JTextField("Masukkan bukti disini");
+            txtBukti.setEditable(false);
+            txtBukti.setForeground(TemaWarna.ABU_TEKS);
+            final File[] buktiTerpilih = new File[1];
+
             JTextArea txtKronologi = new JTextArea(4, 18);
             txtKronologi.setLineWrap(true);
             txtKronologi.setWrapStyleWord(true);
@@ -173,7 +187,54 @@ public class PanelPengaduanPelanggan extends JPanel {
             txtJumlah.setPreferredSize(new Dimension(240, 34));
             pnl.add(txtJumlah, gbc);
 
-            gbc.gridx = 0; gbc.gridy = 4; gbc.anchor = GridBagConstraints.NORTHWEST;
+            gbc.gridx = 0; gbc.gridy = 4;
+            pnl.add(new JLabel("Bukti"), gbc);
+            gbc.gridx = 1; gbc.anchor = GridBagConstraints.CENTER;
+
+            TombolKustom btnPilihFoto = TombolKustom.buatSekunder("Pilih Foto");
+            btnPilihFoto.setPreferredSize(new Dimension(110, 34));
+            btnPilihFoto.addActionListener(e -> {
+                JFileChooser chooser = new JFileChooser();
+                chooser.setFileFilter(new FileNameExtensionFilter("Foto Bukti (.png, .jpg, .jpeg)", "png", "jpg", "jpeg"));
+
+                if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
+                File foto = chooser.getSelectedFile();
+                if (foto == null) return;
+
+                String namaFoto = foto.getName();
+                int titik = namaFoto.lastIndexOf('.');
+                String ekstensi = titik >= 0 ? namaFoto.substring(titik + 1).toLowerCase() : "";
+                if (!"png".equals(ekstensi) && !"jpg".equals(ekstensi) && !"jpeg".equals(ekstensi)) {
+                    JOptionPane.showMessageDialog(this,
+                        "Format file tidak didukung. Pilih foto berformat .png, .jpg, atau .jpeg.",
+                        "Format Tidak Didukung", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                if (!foto.isFile()) {
+                    JOptionPane.showMessageDialog(this, "File bukti tidak ditemukan.",
+                        "File Tidak Ditemukan", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                if (foto.length() > 2L * 1024 * 1024) {
+                    JOptionPane.showMessageDialog(this, "Ukuran file foto maksimal 2 MB!",
+                        "Ukuran File", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+
+                // State lama tidak diubah bila validasi gagal
+                buktiTerpilih[0] = foto;
+                txtBukti.setText(namaFoto);
+                txtBukti.setForeground(TemaWarna.TEKS_GELAP);
+            });
+
+            JPanel pnlBukti = new JPanel(new BorderLayout(6, 0));
+            pnlBukti.setOpaque(false);
+            txtBukti.setPreferredSize(new Dimension(240, 34));
+            pnlBukti.add(txtBukti, BorderLayout.CENTER);
+            pnlBukti.add(btnPilihFoto, BorderLayout.EAST);
+            pnl.add(pnlBukti, gbc);
+
+            gbc.gridx = 0; gbc.gridy = 5; gbc.anchor = GridBagConstraints.NORTHWEST;
             pnl.add(new JLabel("Ceritakan Kejadian *"), gbc);
             gbc.gridx = 1; gbc.anchor = GridBagConstraints.CENTER;
             JScrollPane scrollKronologi = new JScrollPane(txtKronologi);
@@ -193,11 +254,32 @@ public class PanelPengaduanPelanggan extends JPanel {
                     return;
                 }
 
+                // Fitur: Salin bukti foto ke folder proyek dengan nama unik, lalu simpan path relatifnya
+                String buktiPath = null;
+                File bukti = buktiTerpilih[0];
+                if (bukti != null) {
+                    try {
+                        Path folder = Paths.get("uploads", "bukti_pengaduan");
+                        Files.createDirectories(folder);
+                        String namaAman = bukti.getName().replaceAll("[^a-zA-Z0-9._-]", "_");
+                        Path tujuan = folder.resolve("PGD_" + System.currentTimeMillis() + "_" + namaAman);
+                        try (InputStream in = Files.newInputStream(bukti.toPath())) {
+                            Files.copy(in, tujuan);
+                        }
+                        buktiPath = tujuan.toString().replace('\\', '/');
+                    } catch (IOException ex) {
+                        JOptionPane.showMessageDialog(this,
+                            "Gagal menyimpan bukti foto: " + ex.getMessage(),
+                            "Kesalahan", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                }
+
                 pengaduanService.ajukanPengaduan(
                     trxTerpilih.getIdTransaksi(),
                     pel.getIdPelanggan(),
                     pel.getIdPengguna(),
-                    jenis, desc, jml, kronologi
+                    jenis, desc, jml, kronologi, buktiPath
                 );
 
                 JOptionPane.showMessageDialog(this,

@@ -16,8 +16,8 @@ public class PengaduanDAO {
     public boolean tambahPengaduan(Pengaduan p) throws SQLException {
         String sql = "INSERT INTO pengaduan " +
                      "(nomor_pengaduan, id_transaksi, id_pelanggan, id_pengguna_pelapor, jenis_pengaduan, " +
-                     " deskripsi_pakaian, jumlah_pakaian, uraian_kejadian, status_tanggung_jawab, status_pengaduan) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'BELUM_DITENTUKAN', 'DILAPORKAN')";
+                     " deskripsi_pakaian, jumlah_pakaian, uraian_kejadian, bukti_pengaduan, status_tanggung_jawab, status_pengaduan) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'BELUM_DITENTUKAN', 'DILAPORKAN')";
 
         try (Connection conn = KoneksiDatabase.getKoneksi();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -29,6 +29,7 @@ public class PengaduanDAO {
             ps.setString(6, p.getDeskripsiPakaian());
             ps.setInt(7, p.getJumlahPakaian());
             ps.setString(8, p.getUraianKejadian());
+            ps.setString(9, p.getBuktiPengaduan());
 
             int aff = ps.executeUpdate();
             if (aff > 0) {
@@ -219,6 +220,10 @@ public class PengaduanDAO {
         p.setDeskripsiPakaian(rs.getString("deskripsi_pakaian"));
         p.setJumlahPakaian(rs.getInt("jumlah_pakaian"));
         p.setUraianKejadian(rs.getString("uraian_kejadian"));
+        // Kolom opsional: tetap kompatibel dengan database lama yang belum memiliki kolom ini.
+        try {
+            p.setBuktiPengaduan(rs.getString("bukti_pengaduan"));
+        } catch (SQLException ignored) {}
         p.setTanggalLapor(rs.getTimestamp("tanggal_lapor"));
         p.setBatasWaktuPenelusuran(rs.getTimestamp("batas_waktu_penelusuran"));
         p.setHasilPenelusuran(rs.getString("hasil_penelusuran"));

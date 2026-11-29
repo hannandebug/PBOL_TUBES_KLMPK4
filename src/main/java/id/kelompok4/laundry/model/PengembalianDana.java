@@ -24,6 +24,12 @@ public class PengembalianDana {
     private String nomorTransaksi;
     private String namaPelanggan;
 
+    // Fitur: Detail refund (diisi oleh query detail, opsional untuk query daftar)
+    private String nomorTeleponPelanggan;
+    private String nomorPermohonan;
+    private Timestamp tanggalPengajuan;
+    private String alasanPembatalan;
+
     public PengembalianDana() {
         this.statusPengembalian = "MENUNGGU";
     }
@@ -72,4 +78,16 @@ public class PengembalianDana {
 
     public String getNamaPelanggan() { return namaPelanggan; }
     public void setNamaPelanggan(String namaPelanggan) { this.namaPelanggan = namaPelanggan; }
+
+    public String getNomorTeleponPelanggan() { return nomorTeleponPelanggan; }
+    public void setNomorTeleponPelanggan(String nomorTeleponPelanggan) { this.nomorTeleponPelanggan = nomorTeleponPelanggan; }
+
+    public String getNomorPermohonan() { return nomorPermohonan; }
+    public void setNomorPermohonan(String nomorPermohonan) { this.nomorPermohonan = nomorPermohonan; }
+
+    public Timestamp getTanggalPengajuan() { return tanggalPengajuan; }
+    public void setTanggalPengajuan(Timestamp tanggalPengajuan) { this.tanggalPengajuan = tanggalPengajuan; }
+
+    public String getAlasanPembatalan() { return alasanPembatalan; }
+    public void setAlasanPembatalan(String alasanPembatalan) { this.alasanPembatalan = alasanPembatalan; }
 }

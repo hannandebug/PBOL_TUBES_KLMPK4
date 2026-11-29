@@ -171,27 +171,30 @@ public class PanelKelolaPengaduanAdmin extends JPanel {
         Pengaduan p = getPengaduanTerpilih();
         if (p == null) return;
 
-        String pesan = String.format(
-            "No. Komplain     : %s\n" +
-            "No. Transaksi    : %s\n" +
-            "Pelanggan        : %s (%s)\n" +
-            "Masalah          : %s (%d pcs)\n" +
-            "Barang           : %s\n\n" +
-            "Kronologi Kejadian:\n%s\n\n" +
-            "Hasil Pengecekan Kasir:\n%s\n",
-            p.getNomorPengaduan(), p.getNomorTransaksi(), p.getNamaPelanggan(),
-            p.getNomorTeleponPelanggan() != null ? p.getNomorTeleponPelanggan() : "-",
-            p.getJenisPengaduan(), p.getJumlahPakaian(), p.getDeskripsiPakaian(),
-            p.getUraianKejadian(),
-            p.getHasilPenelusuran() != null ? p.getHasilPenelusuran() : "(Belum ada catatan pengecekan)"
-        );
+        String telepon = p.getNomorTeleponPelanggan() != null ? p.getNomorTeleponPelanggan() : "-";
+        String hasilCek = p.getHasilPenelusuran() != null
+            ? p.getHasilPenelusuran() : "(Belum ada catatan pengecekan)";
+
+        String pesan = String.format("%-22s : %s\n", "No. Komplain", p.getNomorPengaduan())
+            + String.format("%-22s : %s\n", "No. Transaksi", p.getNomorTransaksi())
+            + String.format("%-22s : %s\n", "Pelanggan", p.getNamaPelanggan() + " (" + telepon + ")")
+            + String.format("%-22s : %s\n", "Masalah",
+                  p.getJenisPengaduan() + " (" + p.getJumlahPakaian() + " pcs)")
+            + String.format("%-22s : %s\n", "Barang", p.getDeskripsiPakaian())
+            + "\n"
+            + String.format("%-22s : %s\n", "Kronologi Kejadian", p.getUraianKejadian())
+            + "\n"
+            + String.format("%-22s : %s\n", "Hasil Pengecekan Kasir", hasilCek)
+            + "\n"
+            + String.format("%-22s : %s\n", "Bukti Foto", DialogBukti.ringkasanBukti(p.getBuktiPengaduan()));
 
         JTextArea ta = new JTextArea(pesan, 13, 38);
-        ta.setFont(TemaWarna.FONT_REGULER);
+        ta.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 13));
         ta.setEditable(false);
         ta.setLineWrap(true);
         ta.setWrapStyleWord(true);
-        JOptionPane.showMessageDialog(this, new JScrollPane(ta), "Rincian Pengaduan", JOptionPane.PLAIN_MESSAGE);
+        JOptionPane.showMessageDialog(this, DialogBukti.buatPanelRincian(ta, p.getBuktiPengaduan()),
+            "Rincian Pengaduan", JOptionPane.PLAIN_MESSAGE);
     }
 
     // Fitur: Dialog Tugaskan Penelusuran

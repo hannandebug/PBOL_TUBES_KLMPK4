@@ -98,6 +98,12 @@ public class PembatalanRefundService {
         return pembatalanDAO.ambilPermohonanPelanggan(idPelanggan);
     }
 
+    // Fitur: Cek pengajuan batal yang sudah ada untuk satu transaksi (validasi anti-spam UI)
+    public PermohonanPembatalan cariPengajuanBerdasarkanTransaksi(Long idTransaksi) throws SQLException {
+        if (idTransaksi == null) return null;
+        return pembatalanDAO.cariBerdasarkanTransaksiId(idTransaksi);
+    }
+
     // Fitur: Ambil Refund Menunggu
     public List<PengembalianDana> ambilRefundMenunggu() throws SQLException {
         return pengembalianDanaDAO.ambilRefundMenunggu();
@@ -106,5 +112,11 @@ public class PembatalanRefundService {
     // Fitur: Ambil Semua Refund
     public List<PengembalianDana> ambilSemuaRefund() throws SQLException {
         return pengembalianDanaDAO.ambilSemuaRefund();
+    }
+
+    // Fitur: Ambil rincian satu refund untuk dialog Detail Admin
+    public PengembalianDana cariDetailRefundBerdasarkanId(Long idPengembalian) throws SQLException {
+        if (idPengembalian == null) return null;
+        return pengembalianDanaDAO.cariDetailBerdasarkanId(idPengembalian);
     }
 }

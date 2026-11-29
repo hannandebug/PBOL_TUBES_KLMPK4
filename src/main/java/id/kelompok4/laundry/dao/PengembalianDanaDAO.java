@@ -63,6 +63,34 @@ public class PengembalianDanaDAO {
         return list;
     }
 
+    // Fitur: Ambil Detail Lengkap Satu Refund (untuk dialog Detail Admin)
+    // Catatan: query daftar tidak diubah agar alur panel lain tetap sama.
+    public PengembalianDana cariDetailBerdasarkanId(Long idPengembalian) throws SQLException {
+        String sql = "SELECT r.*, t.nomor_transaksi, u.nama_lengkap AS nama_pelanggan, " +
+                     "u.nomor_telepon AS nomor_telepon_pelanggan, " +
+                     "pb.nomor_permohonan AS nomor_permohonan, " +
+                     "COALESCE(pb.diajukan_pada, r.dibuat_pada) AS tanggal_pengajuan, " +
+                     "pb.alasan_pembatalan AS alasan_pembatalan " +
+                     "FROM pengembalian_dana r " +
+                     "INNER JOIN transaksi_laundry t ON t.id_transaksi = r.id_transaksi " +
+                     "INNER JOIN pelanggan pl ON pl.id_pelanggan = t.id_pelanggan " +
+                     "INNER JOIN pengguna u ON u.id_pengguna = pl.id_pengguna " +
+                     "LEFT JOIN permohonan_pembatalan pb " +
+                     "       ON pb.id_permohonan_pembatalan = r.id_permohonan_pembatalan " +
+                     "WHERE r.id_pengembalian = ?";
+
+        try (Connection conn = KoneksiDatabase.getKoneksi();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, idPengembalian);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+            }
+        }
+        return null;
+    }
+
     // Fitur: Ambil Refund Menunggu
     public List<PengembalianDana> ambilRefundMenunggu() throws SQLException {
         List<PengembalianDana> list = new ArrayList<>();
@@ -154,6 +182,20 @@ public class PengembalianDanaDAO {
         try {
             p.setNomorTransaksi(rs.getString("nomor_transaksi"));
             p.setNamaPelanggan(rs.getString("nama_pelanggan"));
+        } catch (SQLException ignored) {}
+
+        // Kolom berikut hanya ada pada query detail; diabaikan saat query daftar biasa.
+        try {
+            p.setNomorTeleponPelanggan(rs.getString("nomor_telepon_pelanggan"));
+        } catch (SQLException ignored) {}
+        try {
+            p.setNomorPermohonan(rs.getString("nomor_permohonan"));
+        } catch (SQLException ignored) {}
+        try {
+            p.setTanggalPengajuan(rs.getTimestamp("tanggal_pengajuan"));
+        } catch (SQLException ignored) {}
+        try {
+            p.setAlasanPembatalan(rs.getString("alasan_pembatalan"));
         } catch (SQLException ignored) {}
 
         return p;

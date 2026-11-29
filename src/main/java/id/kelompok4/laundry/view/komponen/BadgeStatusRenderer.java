@@ -58,6 +58,10 @@ public class BadgeStatusRenderer extends DefaultTableCellRenderer {
             case "DIVERIFIKASI":        return "Sudah Dicek";
             case "MENUNGGU_PERSETUJUAN": return "Menunggu Respon";
             case "MENUNGGU_PERSETUJUAN_PELANGGAN": return "Menunggu Respon";
+            case "MENUNGGU_PERSETUJUAN_ADMIN": return "Menunggu Persetujuan Admin";
+            case "DISETUJUI_ADMIN":          return "Disetujui Admin";
+            case "SELESAI_REFUND":           return "Refund Selesai";
+            case "BATAL_DITOLAK_ADMIN":      return "Batal Ditolak Admin";
             case "SOLUSI_DITOLAK":      return "Solusi Ditolak";
             case "DISETUJUI_PELANGGAN": return "Disetujui";
             case "DITOLAK_PELANGGAN":   return "Ditolak";
@@ -79,6 +83,8 @@ public class BadgeStatusRenderer extends DefaultTableCellRenderer {
             case "LUNAS":
             case "DISETUJUI":
             case "DIBAYAR":
+            case "DISETUJUI_ADMIN":
+            case "SELESAI_REFUND":
             case "DISETUJUI_PELANGGAN":
             case "PEMASUKAN":
                 bgPill = new Color(0xDC, 0xFC, 0xE7);
@@ -90,6 +96,7 @@ public class BadgeStatusRenderer extends DefaultTableCellRenderer {
             case "BELUM_DIBAYAR":
             case "MENUNGGU_PERSETUJUAN":
             case "MENUNGGU_PERSETUJUAN_PELANGGAN":
+            case "MENUNGGU_PERSETUJUAN_ADMIN":
             case "SOLUSI_DITOLAK":
             case "DILAPORKAN":
             case "BELUM_DITENTUKAN":
@@ -112,6 +119,7 @@ public class BadgeStatusRenderer extends DefaultTableCellRenderer {
             case "DIBATALKAN":
             case "DITOLAK":
             case "DITOLAK_PELANGGAN":
+            case "BATAL_DITOLAK_ADMIN":
             case "PENGELUARAN":
             case "TANGGUNG_JAWAB_PENUH":
             case "TANGGUNG_JAWAB_LAUNDRY":

@@ -48,8 +48,11 @@ public class PanelKelolaPembatalanAdmin extends JPanel {
         pnlAtas1.setOpaque(false);
         pnlAtas1.add(TemaWarna.buatJudulBagian("Pengajuan Batal dari Pelanggan"), BorderLayout.NORTH);
 
-        JPanel pnlToolbar1 = new JPanel(new GridLayout(1, 3, 8, 0));
+        JPanel pnlToolbar1 = new JPanel(new GridLayout(1, 4, 8, 0));
         pnlToolbar1.setOpaque(false);
+
+        TombolKustom btnDetail = TombolKustom.buatSekunder("Detail");
+        btnDetail.addActionListener(e -> lihatDetailPengajuan());
 
         TombolKustom btnSetuju = TombolKustom.buatSukses("Setujui & Buat Refund");
         btnSetuju.addActionListener(e -> prosesPersetujuan(true));
@@ -60,6 +63,7 @@ public class PanelKelolaPembatalanAdmin extends JPanel {
         TombolKustom btnRefresh1 = TombolKustom.buatSekunder("Muat Ulang");
         btnRefresh1.addActionListener(e -> muatData());
 
+        pnlToolbar1.add(btnDetail);
         pnlToolbar1.add(btnSetuju);
         pnlToolbar1.add(btnTolak);
         pnlToolbar1.add(btnRefresh1);
@@ -160,5 +164,34 @@ public class PanelKelolaPembatalanAdmin extends JPanel {
                 JOptionPane.showMessageDialog(this, "Gagal menyimpan keputusan: " + ex.getMessage(), "Kesalahan", JOptionPane.ERROR_MESSAGE);
             }
         }
+    }
+
+    // Fitur: Rincian pengajuan pembatalan yang dipilih admin
+    private void lihatDetailPengajuan() {
+        int baris = tabelBatal.getSelectedRow();
+        if (baris < 0) {
+            JOptionPane.showMessageDialog(this,
+                "Pilih data pengajuan pembatalan terlebih dahulu!",
+                "Pilih Baris", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int barisModel = tabelBatal.convertRowIndexToModel(baris);
+        Object alasan = modelBatal.getValueAt(barisModel, 4);
+        String pesan = String.format("%-20s : %s\n", "No. Pengajuan", modelBatal.getValueAt(barisModel, 1))
+            + String.format("%-20s : %s\n", "No. Transaksi", modelBatal.getValueAt(barisModel, 2))
+            + String.format("%-20s : %s\n", "Pelanggan", modelBatal.getValueAt(barisModel, 3))
+            + String.format("%-20s : %s\n", "Waktu Pengajuan", modelBatal.getValueAt(barisModel, 5))
+            + String.format("%-20s : %s\n", "Status", modelBatal.getValueAt(barisModel, 6))
+            + "\n"
+            + String.format("%-20s : %s\n", "Alasan Batal",
+                  alasan != null && !alasan.toString().trim().isEmpty() ? alasan.toString() : "-");
+
+        JTextArea ta = new JTextArea(pesan, 13, 38);
+        ta.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 13));
+        ta.setEditable(false);
+        ta.setLineWrap(true);
+        ta.setWrapStyleWord(true);
+        JOptionPane.showMessageDialog(this, new JScrollPane(ta), "Rincian Pengajuan Pembatalan", JOptionPane.PLAIN_MESSAGE);
     }
 }
