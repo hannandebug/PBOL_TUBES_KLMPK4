@@ -30,8 +30,7 @@ Admin, Petugas/Kasir, dan Pelanggan.
 | 1 | Hannan Rava Mahardika | `251402006` |
 | 2 | Muhammad Azizih | `251402032` |
 | 3 | Cellin Angela Simanungkalit | `251402064` |
-| 4 | Sesilia Maria Goretty Sihombing | `251402093` |
-| 5 | Debora Elsa Naomi Tampubolon | `251402121` |
+| 4 | Debora Elsa Naomi Tampubolon | `251402121` |
 
 ## Fitur
 
