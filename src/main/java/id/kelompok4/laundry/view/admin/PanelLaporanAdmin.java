@@ -75,6 +75,15 @@ public class PanelLaporanAdmin extends JPanel {
         JLabel lblStatus = new JLabel("Status:");
         lblStatus.setFont(TemaWarna.FONT_BOLD);
         pnlFilter.add(lblStatus);
+        cmbFilterStatus.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                                                          boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                setText("SEMUA".equals(value) ? "Semua" : FormatUtil.formatStatus(value != null ? value.toString() : null));
+                return this;
+            }
+        });
         cmbFilterStatus.setPreferredSize(new Dimension(170, 34));
         pnlFilter.add(cmbFilterStatus);
 

@@ -327,7 +327,7 @@ public class PanelPengaduanPelanggan extends JPanel {
                 solusi.getJenisPenyelesaian().replace("_", " "),
                 solusi.getAlasanPenyelesaian(),
                 FormatUtil.formatRupiah(solusi.getNomorDisepakati()),
-                solusi.getStatusPersetujuan()
+                FormatUtil.formatStatus(solusi.getStatusPersetujuan())
             );
 
             int opsi = JOptionPane.showConfirmDialog(this, pesan, "Tanggapi Solusi", JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);

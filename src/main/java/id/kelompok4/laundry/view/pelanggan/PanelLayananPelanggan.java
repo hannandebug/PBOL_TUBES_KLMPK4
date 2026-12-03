@@ -6,6 +6,7 @@ import id.kelompok4.laundry.util.FormatUtil;
 import id.kelompok4.laundry.view.komponen.PanelKartu;
 import id.kelompok4.laundry.view.komponen.TabelKustom;
 import id.kelompok4.laundry.view.komponen.TemaWarna;
+import id.kelompok4.laundry.view.komponen.TombolKustom;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -46,6 +47,9 @@ public class PanelLayananPelanggan extends JPanel {
 
         pnlHeader.add(lblJudul, BorderLayout.NORTH);
         pnlHeader.add(lblSub, BorderLayout.SOUTH);
+        TombolKustom btnRefresh = TombolKustom.buatSekunder("Muat Ulang");
+        btnRefresh.addActionListener(e -> muatDataKatalog());
+        pnlHeader.add(btnRefresh, BorderLayout.EAST);
         kartu.add(pnlHeader, BorderLayout.NORTH);
 
         kartu.add(TemaWarna.bungkusTabel(tabelKatalog), BorderLayout.CENTER);

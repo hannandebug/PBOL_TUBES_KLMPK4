@@ -1,5 +1,7 @@
 package id.kelompok4.laundry.view.komponen;
 
+import id.kelompok4.laundry.util.FormatUtil;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
@@ -28,52 +30,12 @@ public class BadgeStatusRenderer extends DefaultTableCellRenderer {
             fgPill = TemaWarna.ABU_TEKS;
         } else {
             String kode = value.toString().trim().toUpperCase();
-            teksTampil = terjemahkanStatus(kode, value.toString().trim());
+            teksTampil = FormatUtil.formatStatus(value.toString());
             tentukanWarna(kode);
         }
 
         setText("");
         return this;
-    }
-
-    private String terjemahkanStatus(String kode, String asli) {
-        switch (kode) {
-            case "MENUNGGU_PEMBAYARAN": return "Belum Bayar";
-            case "BELUM_DIBAYAR":       return "Belum Bayar";
-            case "DITERIMA":            return "Diterima";
-            case "DIPROSES":            return "Sedang Dicuci";
-            case "SIAP_DIAMBIL":        return "Siap Diambil";
-            case "SELESAI":             return "Selesai";
-            case "DIBATALKAN":          return "Dibatalkan";
-            case "LUNAS":               return "Lunas";
-            case "AKTIF":               return "Aktif";
-            case "NONAKTIF":            return "Nonaktif";
-            case "DIAJUKAN":            return "Menunggu";
-            case "DISETUJUI":           return "Disetujui";
-            case "DITOLAK":             return "Ditolak";
-            case "MENUNGGU":            return "Menunggu";
-            case "DIBAYAR":             return "Sudah Cair";
-            case "DILAPORKAN":          return "Baru Masuk";
-            case "DALAM_PENELUSURAN":   return "Sedang Dicek";
-            case "DIVERIFIKASI":        return "Sudah Dicek";
-            case "MENUNGGU_PERSETUJUAN": return "Menunggu Respon";
-            case "MENUNGGU_PERSETUJUAN_PELANGGAN": return "Menunggu Respon";
-            case "MENUNGGU_PERSETUJUAN_ADMIN": return "Menunggu Persetujuan Admin";
-            case "DISETUJUI_ADMIN":          return "Disetujui Admin";
-            case "SELESAI_REFUND":           return "Refund Selesai";
-            case "BATAL_DITOLAK_ADMIN":      return "Batal Ditolak Admin";
-            case "SOLUSI_DITOLAK":      return "Solusi Ditolak";
-            case "DISETUJUI_PELANGGAN": return "Disetujui";
-            case "DITOLAK_PELANGGAN":   return "Ditolak";
-            case "BELUM_DITENTUKAN":    return "Belum Diputuskan";
-            case "TANGGUNG_JAWAB_LAUNDRY": return "Tanggung Jawab Laundry";
-            case "TANGGUNG_JAWAB_PENUH":    return "Tanggung Jawab Penuh";
-            case "TANGGUNG_JAWAB_SEBAGIAN": return "Sebagian";
-            case "BUKAN_TANGGUNG_JAWAB_LAUNDRY": return "Bukan Kesalahan Toko";
-            case "PEMASUKAN":           return "Uang Masuk";
-            case "PENGELUARAN":         return "Uang Keluar";
-            default:                    return asli.replace("_", " ");
-        }
     }
 
     private void tentukanWarna(String kode) {
@@ -97,6 +59,8 @@ public class BadgeStatusRenderer extends DefaultTableCellRenderer {
             case "MENUNGGU_PERSETUJUAN":
             case "MENUNGGU_PERSETUJUAN_PELANGGAN":
             case "MENUNGGU_PERSETUJUAN_ADMIN":
+            case "MENUNGGU_VERIFIKASI":
+            case "BELUM_DILAKSANAKAN":
             case "SOLUSI_DITOLAK":
             case "DILAPORKAN":
             case "BELUM_DITENTUKAN":
@@ -106,6 +70,8 @@ public class BadgeStatusRenderer extends DefaultTableCellRenderer {
             case "DITERIMA":
             case "DIPROSES":
             case "DALAM_PENELUSURAN":
+            case "DALAM_PENYELESAIAN":
+            case "DALAM_PROSES":
             case "DIVERIFIKASI":
             case "TANGGUNG_JAWAB_SEBAGIAN":
                 bgPill = new Color(0xDB, 0xEA, 0xFE);

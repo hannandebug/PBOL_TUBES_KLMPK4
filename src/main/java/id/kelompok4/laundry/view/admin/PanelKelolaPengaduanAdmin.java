@@ -254,6 +254,15 @@ public class PanelKelolaPengaduanAdmin extends JPanel {
             "TANGGUNG_JAWAB_SEBAGIAN"
         };
         JComboBox<String> cmbTj = new JComboBox<>(opsiTanggungJawab);
+        cmbTj.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                                                          boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                setText(FormatUtil.formatStatus(value != null ? value.toString() : null));
+                return this;
+            }
+        });
         cmbTj.setSelectedItem(p.getStatusTanggungJawab());
 
         JPanel pnl = new JPanel(new GridBagLayout());

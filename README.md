@@ -164,6 +164,10 @@ membuat database, tabel, constraint, dan trigger.
 menyelaraskan constraint pada database lama. Jangan jalankan migrasi tersebut
 pada database baru yang sudah dibuat dari skrip utama.
 
+Jika view `v_ringkasan_keuangan_bulanan` pada database lama menampilkan error
+MySQL #1356, jalankan `database/migration_perbaikan_view_ringkasan_keuangan_bulanan.sql`
+di phpMyAdmin. Migrasi ini hanya mengganti definisi view dan tidak menghapus data.
+
 ### 2. Atur koneksi lokal
 
 Salin file contoh konfigurasi ke file lokal yang diabaikan Git:
