@@ -1,6 +1,7 @@
 package id.kelompok4.laundry.view.petugas;
 
 import id.kelompok4.laundry.dao.TransaksiDAO;
+import id.kelompok4.laundry.model.PengambilanCucian;
 import id.kelompok4.laundry.model.TransaksiLaundry;
 import id.kelompok4.laundry.service.PengerjaanService;
 import id.kelompok4.laundry.util.FormatUtil;
@@ -50,7 +51,11 @@ public class PanelPengambilanCucian extends JPanel {
         TombolKustom btnRefresh = TombolKustom.buatSekunder("Muat Ulang");
         btnRefresh.addActionListener(e -> muatData());
 
+        TombolKustom btnRiwayat = TombolKustom.buatSekunder("Riwayat Penyerahan");
+        btnRiwayat.addActionListener(e -> tampilkanRiwayatPenyerahan());
+
         pnlToolbar.add(btnSerahkan);
+        pnlToolbar.add(btnRiwayat);
         pnlToolbar.add(btnRefresh);
         pnlAtas.add(pnlToolbar, BorderLayout.EAST);
 
@@ -80,6 +85,78 @@ public class PanelPengambilanCucian extends JPanel {
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Gagal memuat cucian siap diambil: " + e.getMessage(), "Kesalahan", JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    private void tampilkanRiwayatPenyerahan() {
+        List<PengambilanCucian> riwayat;
+        try {
+            riwayat = pengerjaanService.ambilRiwayatPengambilan();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this,
+                "Gagal memuat riwayat penyerahan: " + ex.getMessage(),
+                "Kesalahan",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        DefaultTableModel modelRiwayat = new DefaultTableModel(
+            new String[]{"No. Transaksi", "Nama Pengambil", "Waktu Penyerahan", "Petugas", "Catatan"}, 0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        for (PengambilanCucian p : riwayat) {
+            modelRiwayat.addRow(new Object[]{
+                p.getNomorTransaksi(),
+                p.getNamaPenerima(),
+                FormatUtil.formatTanggalWaktu(p.getWaktuPengambilan()),
+                p.getNamaPetugas(),
+                p.getCatatan() != null && !p.getCatatan().trim().isEmpty() ? p.getCatatan() : "Tidak ada catatan."
+            });
+        }
+
+        TabelKustom tabelRiwayat = new TabelKustom(modelRiwayat);
+        tabelRiwayat.getColumnModel().removeColumn(tabelRiwayat.getColumnModel().getColumn(4));
+
+        JTextArea txtCatatan = new JTextArea("Pilih riwayat untuk melihat catatannya.", 3, 40);
+        txtCatatan.setLineWrap(true);
+        txtCatatan.setWrapStyleWord(true);
+        txtCatatan.setEditable(false);
+        tabelRiwayat.getSelectionModel().addListSelectionListener(e -> {
+            if (e.getValueIsAdjusting()) return;
+            int baris = tabelRiwayat.getSelectedRow();
+            if (baris >= 0) {
+                int barisModel = tabelRiwayat.convertRowIndexToModel(baris);
+                txtCatatan.setText((String) modelRiwayat.getValueAt(barisModel, 4));
+            }
+        });
+
+        if (riwayat.isEmpty()) {
+            txtCatatan.setText("Belum ada riwayat penyerahan cucian.");
+        } else {
+            tabelRiwayat.setRowSelectionInterval(0, 0);
+        }
+
+        JPanel pnlRiwayat = new JPanel(new BorderLayout(0, 10));
+        pnlRiwayat.add(TemaWarna.bungkusTabel(tabelRiwayat), BorderLayout.CENTER);
+
+        JPanel pnlCatatan = new JPanel(new BorderLayout(0, 6));
+        pnlCatatan.add(new JLabel("Catatan Penyerahan"), BorderLayout.NORTH);
+        pnlCatatan.add(new JScrollPane(txtCatatan), BorderLayout.CENTER);
+        pnlRiwayat.add(pnlCatatan, BorderLayout.SOUTH);
+
+        JDialog dialog = new JDialog(
+            SwingUtilities.getWindowAncestor(this),
+            "Riwayat Penyerahan Cucian",
+            Dialog.ModalityType.APPLICATION_MODAL
+        );
+        dialog.setContentPane(pnlRiwayat);
+        dialog.setSize(850, 480);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
     }
 
     // Fitur: Proses Penyerahan

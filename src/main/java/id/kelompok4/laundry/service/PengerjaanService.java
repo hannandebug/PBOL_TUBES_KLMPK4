@@ -6,6 +6,7 @@ import id.kelompok4.laundry.model.PengambilanCucian;
 import id.kelompok4.laundry.model.TransaksiLaundry;
 
 import java.sql.SQLException;
+import java.util.List;
 
 // Fitur: Pengerjaan dan Pengambilan Cucian
 public class PengerjaanService {
@@ -60,6 +61,10 @@ public class PengerjaanService {
         pengambilan.setCatatan(catatan);
 
         return pengambilanDAO.simpanPengambilan(pengambilan);
+    }
+
+    public List<PengambilanCucian> ambilRiwayatPengambilan() throws SQLException {
+        return pengambilanDAO.ambilSemuaPengambilan();
     }
 
     // Fitur: Validasi Identitas

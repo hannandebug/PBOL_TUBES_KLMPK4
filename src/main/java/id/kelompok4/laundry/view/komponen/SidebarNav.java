@@ -80,7 +80,7 @@ public class SidebarNav extends JPanel {
     // Fitur: Tambah Spacer Bawah
     public void tambahSpacerBawah() {
         add(Box.createVerticalGlue());
-        JLabel lblFooter = new JLabel("RapiWash LMS • 2026");
+        JLabel lblFooter = new JLabel("RapiWash • 2026");
         lblFooter.setFont(TemaWarna.FONT_BADGE);
         lblFooter.setForeground(new Color(255, 255, 255, 130));
         lblFooter.setBorder(new EmptyBorder(8, 10, 0, 10));
