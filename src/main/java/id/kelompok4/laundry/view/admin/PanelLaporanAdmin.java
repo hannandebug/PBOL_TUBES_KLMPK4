@@ -41,7 +41,7 @@ public class PanelLaporanAdmin extends JPanel {
     private final TabelKustom tabelPelanggan = new TabelKustom(modelPelanggan);
 
     private final DefaultTableModel modelKeuangan = new DefaultTableModel(
-        new String[]{"Arus Kas", "Waktu", "Keterangan", "Metode", "Nominal", "Kasir / Petugas"}, 0
+        new String[]{"Arus Kas", "Waktu", "Keterangan", "Metode", "Nominal", "Petugas"}, 0
     );
     private final TabelKustom tabelKeuangan = new TabelKustom(modelKeuangan);
 

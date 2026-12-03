@@ -42,7 +42,7 @@ public class CetakStrukUtil implements Printable {
         sb.append("STATUS        : LUNAS\n");
         sb.append("----------------------------------------\n");
         sb.append(String.format("Estimasi Jadi : %s\n", FormatUtil.formatTanggalWaktu(trx.getEstimasiSelesai())));
-        sb.append(String.format("Kasir         : %s\n", bayar.getNamaPetugasPenerima() != null ? bayar.getNamaPetugasPenerima() : "Petugas"));
+        sb.append(String.format("Petugas       : %s\n", bayar.getNamaPetugasPenerima() != null ? bayar.getNamaPetugasPenerima() : "Petugas"));
         sb.append("========================================\n");
         sb.append("   Terima kasih sudah mencuci di sini   \n");
         sb.append("========================================\n");

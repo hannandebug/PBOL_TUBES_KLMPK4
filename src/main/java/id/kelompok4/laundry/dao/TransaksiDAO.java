@@ -102,7 +102,7 @@ public class TransaksiDAO {
         return list;
     }
 
-    // Fitur: Mengambil semua transaksi dengan filter status dan pencarian keyword (untuk Admin / Kasir)
+    // Fitur: Mengambil semua transaksi dengan filter status dan pencarian keyword (untuk Admin / Petugas)
     public List<TransaksiLaundry> ambilSemuaTransaksi(String filterStatus, String keyword) throws SQLException {
         List<TransaksiLaundry> list = new ArrayList<>();
         StringBuilder sb = new StringBuilder(getQueryLengkap());
@@ -140,7 +140,7 @@ public class TransaksiDAO {
         return list;
     }
 
-    // Fitur: Mengambil antrean transaksi yang masih menunggu pembayaran kasir
+    // Fitur: Mengambil antrean transaksi yang masih menunggu pembayaran
     public List<TransaksiLaundry> ambilTransaksiMenungguBayar() throws SQLException {
         return ambilSemuaTransaksi("MENUNGGU_PEMBAYARAN", null);
     }

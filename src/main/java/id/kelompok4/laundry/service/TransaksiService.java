@@ -19,14 +19,14 @@ public class TransaksiService {
     public static final BigDecimal MINIMUM_BERAT_KG = new BigDecimal("2.00");
     private static final BigDecimal BERAT_MAKSIMUM_KG = new BigDecimal("999999.99");
 
-    // Fitur: Menghitung total perkiraan biaya di layar GUI kasir sebelum disimpan
+    // Fitur: Menghitung total perkiraan biaya di layar GUI petugas sebelum disimpan
     public BigDecimal hitungBiaya(BigDecimal beratAktual, BigDecimal tarifPerKg) {
         if (beratAktual == null || tarifPerKg == null) return BigDecimal.ZERO;
         BigDecimal beratTagihan = beratAktual.compareTo(MINIMUM_BERAT_KG) < 0 ? MINIMUM_BERAT_KG : beratAktual;
         return beratTagihan.multiply(tarifPerKg).setScale(2, RoundingMode.HALF_UP);
     }
 
-    // Fitur: Membuat transaksi baru di kasir
+    // Fitur: Membuat transaksi baru oleh petugas
     public TransaksiLaundry buatTransaksiBaru(Long idPelanggan, Long idPetugas, Long idJenisLayanan,
                                              Long idPaket, BigDecimal beratAktual, boolean setujuMinimum,
                                              String catatan) throws Exception {

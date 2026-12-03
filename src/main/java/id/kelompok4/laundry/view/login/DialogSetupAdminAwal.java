@@ -23,7 +23,7 @@ public class DialogSetupAdminAwal extends JDialog {
     private boolean berhasil = false;
 
     public DialogSetupAdminAwal(Frame parent) {
-        super(parent, "Setup Akun Admin / Pemilik Pertama", true);
+        super(parent, "Setup Akun Admin Pertama", true);
         setSize(480, 520);
         setLocationRelativeTo(parent);
         setResizable(false);
@@ -44,7 +44,7 @@ public class DialogSetupAdminAwal extends JDialog {
         lblJudul.setFont(TemaWarna.FONT_TITLE);
         lblJudul.setForeground(TemaWarna.PUTIH);
 
-        JLabel lblSub = new JLabel("Buat akun Admin / Pemilik pertama untuk memulai operasional.");
+        JLabel lblSub = new JLabel("Buat akun Admin pertama untuk memulai operasional.");
         lblSub.setFont(TemaWarna.FONT_KECIL);
         lblSub.setForeground(TemaWarna.SEA_BREEZE);
 
@@ -60,7 +60,7 @@ public class DialogSetupAdminAwal extends JDialog {
         gbc.insets = new Insets(6, 4, 6, 4);
 
         int baris = 0;
-        tambahBarisForm(pnlForm, gbc, baris++, "Nama Lengkap Pemilik *", txtNamaLengkap);
+        tambahBarisForm(pnlForm, gbc, baris++, "Nama Lengkap Admin *", txtNamaLengkap);
         tambahBarisForm(pnlForm, gbc, baris++, "Username Admin *", txtUsername);
         tambahBarisForm(pnlForm, gbc, baris++, "Nomor Telepon", txtNoTelp);
         tambahBarisForm(pnlForm, gbc, baris++, "Kata Sandi * (min 6 karakter)", new FieldKataSandi(txtPassword));

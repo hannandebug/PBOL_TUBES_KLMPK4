@@ -25,7 +25,7 @@ public class DashboardAdminFrame extends JFrame {
     private final PanelLaporanAdmin panelLaporan = new PanelLaporanAdmin();
 
     public DashboardAdminFrame() {
-        super("RapiWash — Pemilik");
+        super("RapiWash — Admin");
         setSize(1200, 740);
         setMinimumSize(new Dimension(1020, 640));
         setLocationRelativeTo(null);
@@ -39,10 +39,10 @@ public class DashboardAdminFrame extends JFrame {
         JPanel root = new JPanel(new BorderLayout());
         root.setBackground(TemaWarna.LATAR_BELAKANG);
 
-        SidebarNav sidebar = new SidebarNav("RapiWash", "Panel Pemilik");
+        SidebarNav sidebar = new SidebarNav("RapiWash", "Panel Admin");
         tambahNavigasi(sidebar, "Ringkasan", "Ringkasan Usaha", "RINGKASAN", panelRingkasan::muatData);
         tambahNavigasi(sidebar, "Layanan & Tarif", "Daftar Layanan, Paket & Tarif", "LAYANAN_PAKET", panelLayananPaket::muatSemuaData);
-        tambahNavigasi(sidebar, "Kelola Petugas", "Akun Petugas / Kasir", "PETUGAS", panelPetugas::muatDataPetugas);
+        tambahNavigasi(sidebar, "Kelola Petugas", "Akun Petugas", "PETUGAS", panelPetugas::muatDataPetugas);
         tambahNavigasi(sidebar, "Pengaduan", "Penanganan Komplain Pelanggan", "PENGADUAN", panelPengaduan::muatData);
         tambahNavigasi(sidebar, "Pembatalan & Refund", "Permohonan Batal & Refund", "PEMBATALAN", panelPembatalan::muatData);
         tambahNavigasi(sidebar, "Laporan & Keuangan", "Laporan Transaksi & Kas", "LAPORAN", panelLaporan::muatSemuaData);

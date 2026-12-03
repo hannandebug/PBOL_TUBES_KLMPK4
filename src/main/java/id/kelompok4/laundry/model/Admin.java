@@ -16,7 +16,7 @@ public class Admin extends Pengguna {
 
     @Override
     public String getNamaPeran() {
-        return "Admin / Pemilik";
+        return "Admin";
     }
 
     @Override

@@ -195,7 +195,7 @@ public class PenggunaDAO {
         }
     }
 
-    // Fitur: Mengambil seluruh daftar Petugas/Kasir untuk menu Admin
+    // Fitur: Mengambil seluruh daftar Petugas untuk menu Admin
     public List<Petugas> ambilSemuaPetugas() throws SQLException {
         List<Petugas> daftar = new ArrayList<>();
         String sql = "SELECT * FROM pengguna WHERE peran = 'PETUGAS' ORDER BY dibuat_pada DESC";

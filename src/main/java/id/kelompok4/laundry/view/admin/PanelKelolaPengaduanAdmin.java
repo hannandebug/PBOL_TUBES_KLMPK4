@@ -54,7 +54,7 @@ public class PanelKelolaPengaduanAdmin extends JPanel {
         TombolKustom btnDetail = TombolKustom.buatSekunder("Detail");
         btnDetail.addActionListener(e -> lihatDetail());
 
-        TombolKustom btnTugaskan = TombolKustom.buatAksiUtama("Tugaskan Kasir");
+        TombolKustom btnTugaskan = TombolKustom.buatAksiUtama("Tugaskan Petugas");
         btnTugaskan.addActionListener(e -> dialogTugaskanPenelusuran());
 
         TombolKustom btnPutusan = TombolKustom.buatPrimer("Tentukan Tanggung Jawab");
@@ -184,7 +184,7 @@ public class PanelKelolaPengaduanAdmin extends JPanel {
             + "\n"
             + String.format("%-22s : %s\n", "Kronologi Kejadian", p.getUraianKejadian())
             + "\n"
-            + String.format("%-22s : %s\n", "Hasil Pengecekan Kasir", hasilCek)
+            + String.format("%-22s : %s\n", "Hasil Pengecekan Petugas", hasilCek)
             + "\n"
             + String.format("%-22s : %s\n", "Bukti Foto", DialogBukti.ringkasanBukti(p.getBuktiPengaduan()));
 
@@ -218,7 +218,7 @@ public class PanelKelolaPengaduanAdmin extends JPanel {
             gbc.insets = new Insets(6, 6, 6, 6);
 
             gbc.gridx = 0; gbc.gridy = 0;
-            pnl.add(new JLabel("Pilih Kasir / Petugas"), gbc);
+            pnl.add(new JLabel("Pilih Petugas"), gbc);
             gbc.gridx = 1;
             cmbPetugas.setPreferredSize(new Dimension(200, 34));
             pnl.add(cmbPetugas, gbc);
@@ -229,7 +229,7 @@ public class PanelKelolaPengaduanAdmin extends JPanel {
             txtBatasJam.setPreferredSize(new Dimension(200, 34));
             pnl.add(txtBatasJam, gbc);
 
-            int ok = JOptionPane.showConfirmDialog(this, pnl, "Tugaskan Pengecekan ke Kasir", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+            int ok = JOptionPane.showConfirmDialog(this, pnl, "Tugaskan Pengecekan ke Petugas", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
             if (ok == JOptionPane.OK_OPTION) {
                 Petugas pet = (Petugas) cmbPetugas.getSelectedItem();
                 int jam = Integer.parseInt(txtBatasJam.getText().trim());

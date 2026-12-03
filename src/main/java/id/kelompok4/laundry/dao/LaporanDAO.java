@@ -15,7 +15,7 @@ import java.util.Map;
 // Fitur: Laporan Operasional dan Keuangan
 public class LaporanDAO {
 
-    // Fitur: Mengambil ringkasan metrik untuk Dashboard Admin/Pemilik
+    // Fitur: Mengambil ringkasan metrik untuk Dashboard Admin
     public Map<String, Object> ambilRingkasanAdmin() throws SQLException {
         Map<String, Object> map = new HashMap<>();
 
@@ -60,7 +60,7 @@ public class LaporanDAO {
         return map;
     }
 
-    // Fitur: Mengambil ringkasan operasional untuk Dashboard Petugas/Kasir
+    // Fitur: Mengambil ringkasan operasional untuk Dashboard Petugas
     public Map<String, Object> ambilRingkasanPetugas() throws SQLException {
         Map<String, Object> map = new HashMap<>();
 
@@ -94,7 +94,8 @@ public class LaporanDAO {
         Map<String, Object> map = new HashMap<>();
 
         String sql = "SELECT " +
-                     "(SELECT COUNT(*) FROM transaksi_laundry WHERE id_pelanggan = " + idPelanggan + " AND status_transaksi IN ('DITERIMA', 'DIPROSES')) AS sedang_dikerjakan, " +
+                     "(SELECT COUNT(*) FROM transaksi_laundry WHERE id_pelanggan = " + idPelanggan + " AND status_transaksi = 'DITERIMA') AS antrean_cuci, " +
+                     "(SELECT COUNT(*) FROM transaksi_laundry WHERE id_pelanggan = " + idPelanggan + " AND status_transaksi = 'DIPROSES') AS sedang_dikerjakan, " +
                      "(SELECT COUNT(*) FROM transaksi_laundry WHERE id_pelanggan = " + idPelanggan + " AND status_transaksi = 'SIAP_DIAMBIL') AS siap_diambil, " +
                      "(SELECT COUNT(*) FROM transaksi_laundry WHERE id_pelanggan = " + idPelanggan + ") AS total_pesanan, " +
                      "(SELECT COUNT(*) FROM pengaduan WHERE id_pelanggan = " + idPelanggan + " AND status_pengaduan <> 'SELESAI') AS pengaduan_berjalan";
@@ -103,6 +104,7 @@ public class LaporanDAO {
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             if (rs.next()) {
+                map.put("antrean_cuci", rs.getInt("antrean_cuci"));
                 map.put("sedang_dikerjakan", rs.getInt("sedang_dikerjakan"));
                 map.put("siap_diambil", rs.getInt("siap_diambil"));
                 map.put("total_pesanan", rs.getInt("total_pesanan"));
@@ -133,7 +135,7 @@ public class LaporanDAO {
                 "SELECT 'PENGELUARAN' AS tipe, rd.waktu_pengembalian AS tanggal, " +
                 "CONCAT('Refund Batal Trx #', t.nomor_transaksi, ' (No: ', rd.nomor_pengembalian, ')') AS deskripsi, " +
                 "COALESCE(rd.metode_pengembalian, 'TUNAI') AS metode, rd.jumlah_pengembalian AS nominal, " +
-                "COALESCE(u.nama_lengkap, 'Kasir') AS operator " +
+                "COALESCE(u.nama_lengkap, 'Petugas') AS operator " +
                 "FROM pengembalian_dana rd " +
                 "JOIN transaksi_laundry t ON t.id_transaksi = rd.id_transaksi " +
                 "LEFT JOIN pengguna u ON u.id_pengguna = rd.dibayarkan_oleh " +
@@ -142,7 +144,7 @@ public class LaporanDAO {
                 "SELECT 'PENGELUARAN' AS tipe, ck.tanggal_dibayar AS tanggal, " +
                 "CONCAT('Ganti Rugi Komplain: ', ck.jenis_catatan) AS deskripsi, " +
                 "COALESCE(ck.metode_pembayaran, 'TUNAI') AS metode, ck.nominal AS nominal, " +
-                "COALESCE(u.nama_lengkap, 'Kasir') AS operator " +
+                "COALESCE(u.nama_lengkap, 'Petugas') AS operator " +
                 "FROM catatan_keuangan_penyelesaian ck " +
                 "LEFT JOIN pengguna u ON u.id_pengguna = ck.dilaksanakan_oleh " +
                 "WHERE ck.status_catatan = 'DIBAYAR' " +

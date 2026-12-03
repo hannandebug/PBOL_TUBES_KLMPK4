@@ -185,7 +185,7 @@ public class PanelRiwayatPelanggan extends JPanel {
 
             if (bayar == null) {
                 JOptionPane.showMessageDialog(this,
-                    "Struk belum tersedia karena pesanan ini belum lunas di kasir.",
+                    "Struk belum tersedia karena pembayaran pesanan ini belum dikonfirmasi Petugas.",
                     "Struk Belum Terbit",
                     JOptionPane.INFORMATION_MESSAGE
                 );
@@ -284,7 +284,7 @@ public class PanelRiwayatPelanggan extends JPanel {
             try {
                 pembatalanService.ajukanPembatalan(idTrx, p.getIdPelanggan(), p.getIdPengguna(), alasan.trim());
                 JOptionPane.showMessageDialog(this,
-                    "Pengajuan batal berhasil dikirim ke pemilik gerai.",
+                    "Pengajuan batal berhasil dikirim ke Admin.",
                     "Berhasil",
                     JOptionPane.INFORMATION_MESSAGE
                 );

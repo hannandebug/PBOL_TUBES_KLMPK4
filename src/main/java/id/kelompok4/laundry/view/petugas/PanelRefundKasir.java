@@ -76,7 +76,7 @@ public class PanelRefundKasir extends JPanel {
                 });
             }
         } catch (Exception e) {
-            System.err.println("[PanelRefundKasir] Gagal muat refund: " + e.getMessage());
+            System.err.println("[PanelRefundPetugas] Gagal muat refund: " + e.getMessage());
             JOptionPane.showMessageDialog(this,
                 "Gagal memuat antrean refund: " + e.getMessage(),
                 "Kesalahan",

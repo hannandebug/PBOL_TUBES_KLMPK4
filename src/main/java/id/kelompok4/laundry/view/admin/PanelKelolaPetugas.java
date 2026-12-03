@@ -39,7 +39,7 @@ public class PanelKelolaPetugas extends JPanel {
         JPanel pnlAtas = new JPanel(new BorderLayout(0, 10));
         pnlAtas.setOpaque(false);
 
-        JLabel lblJudul = TemaWarna.buatJudulBagian("Daftar Petugas & Kasir");
+        JLabel lblJudul = TemaWarna.buatJudulBagian("Daftar Petugas");
         pnlAtas.add(lblJudul, BorderLayout.NORTH);
 
         JPanel pnlToolbar = new JPanel(new GridLayout(2, 1, 0, 8));

@@ -19,6 +19,7 @@ public class PanelRingkasanPelanggan extends JPanel {
     private final JLabel lblSapaan = new JLabel();
     private final JLabel lblKodePelanggan = new JLabel();
 
+    private final KartuStatistik kAntreanCuci = new KartuStatistik("Dalam Antrean", "0", TemaWarna.CITRUS_ZEST);
     private final KartuStatistik kSedangDicuci = new KartuStatistik("Sedang Dicuci", "0", TemaWarna.SEA_BREEZE);
     private final KartuStatistik kSiapAmbil = new KartuStatistik("Siap Diambil", "0", TemaWarna.CITRUS_ZEST);
     private final KartuStatistik kTotalPesanan = new KartuStatistik("Total Pesanan", "0", TemaWarna.AMALFI_TILE);
@@ -57,10 +58,11 @@ public class PanelRingkasanPelanggan extends JPanel {
         container.add(Box.createVerticalStrut(20));
 
         // Fitur: Lihat Ringkasan Statistik Pelanggan
-        JPanel pnlKartu = new JPanel(new GridLayout(1, 4, 16, 16));
+        JPanel pnlKartu = new JPanel(new GridLayout(1, 5, 12, 16));
         pnlKartu.setOpaque(false);
         pnlKartu.setMaximumSize(new Dimension(Integer.MAX_VALUE, 114));
         pnlKartu.setAlignmentX(Component.LEFT_ALIGNMENT);
+        pnlKartu.add(kAntreanCuci);
         pnlKartu.add(kSedangDicuci);
         pnlKartu.add(kSiapAmbil);
         pnlKartu.add(kTotalPesanan);
@@ -102,6 +104,7 @@ public class PanelRingkasanPelanggan extends JPanel {
             try {
                 if (p.getIdPelanggan() != null) {
                     Map<String, Object> data = laporanService.ambilRingkasanPelanggan(p.getIdPelanggan());
+                    kAntreanCuci.setNilai((Integer) data.getOrDefault("antrean_cuci", 0));
                     kSedangDicuci.setNilai((Integer) data.getOrDefault("sedang_dikerjakan", 0));
                     kSiapAmbil.setNilai((Integer) data.getOrDefault("siap_diambil", 0));
                     kTotalPesanan.setNilai((Integer) data.getOrDefault("total_pesanan", 0));

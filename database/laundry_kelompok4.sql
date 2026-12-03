@@ -561,7 +561,7 @@ BEGIN
 
     IF v_peran_pencatat <> 'PETUGAS' THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Transaksi baru harus dicatat oleh akun Petugas/Kasir.';
+            SET MESSAGE_TEXT = 'Transaksi baru harus dicatat oleh akun Petugas.';
     END IF;
     IF NEW.berat_aktual < 2.00 AND NEW.pelanggan_setuju_minimum <> 1 THEN
         SIGNAL SQLSTATE '45000'
@@ -697,7 +697,7 @@ BEGIN
 
     IF v_peran_pencatat <> 'PETUGAS' THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Percobaan pembayaran harus dicatat oleh Petugas/Kasir.';
+            SET MESSAGE_TEXT = 'Percobaan pembayaran harus dicatat oleh Petugas.';
     END IF;
     IF NEW.jumlah_bayar <> v_total THEN
         SIGNAL SQLSTATE '45000'
@@ -745,7 +745,7 @@ BEGIN
     FROM pengguna WHERE id_pengguna = NEW.id_petugas_verifikasi;
     IF v_peran_verifikator <> 'PETUGAS' THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Verifikasi pembayaran harus dilakukan oleh Petugas/Kasir.';
+            SET MESSAGE_TEXT = 'Verifikasi pembayaran harus dilakukan oleh Petugas.';
     END IF;
 
     SET NEW.waktu_verifikasi = COALESCE(NEW.waktu_verifikasi, CURRENT_TIMESTAMP);
@@ -807,7 +807,7 @@ BEGIN
     FROM pengguna WHERE id_pengguna = NEW.id_petugas_penyerah;
     IF v_peran_petugas <> 'PETUGAS' THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Pengambilan cucian harus dicatat oleh Petugas/Kasir.';
+            SET MESSAGE_TEXT = 'Pengambilan cucian harus dicatat oleh Petugas.';
     END IF;
 END$$
 
@@ -850,7 +850,7 @@ BEGIN
     SELECT peran INTO v_peran_admin FROM pengguna WHERE id_pengguna = NEW.dibuat_oleh_admin;
     IF v_peran_admin <> 'ADMIN' THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Catatan pengembalian dana harus dibuat oleh Admin/Pemilik.';
+            SET MESSAGE_TEXT = 'Catatan pengembalian dana harus dibuat oleh Admin.';
     END IF;
 
     SELECT total_biaya INTO v_total
@@ -983,7 +983,7 @@ BEGIN
     SELECT peran INTO v_peran_admin FROM pengguna WHERE id_pengguna = NEW.id_admin_penetap;
     IF v_peran_admin <> 'ADMIN' THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Penyelesaian pengaduan harus ditetapkan oleh Admin/Pemilik.';
+            SET MESSAGE_TEXT = 'Penyelesaian pengaduan harus ditetapkan oleh Admin.';
     END IF;
 END$$
 
@@ -1008,7 +1008,7 @@ BEGIN
     END IF;
     IF v_peran_pencatat <> 'ADMIN' THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Catatan keuangan penyelesaian harus dicatat oleh Admin/Pemilik.';
+            SET MESSAGE_TEXT = 'Catatan keuangan penyelesaian harus dicatat oleh Admin.';
     END IF;
     IF (NEW.jenis_catatan = 'KOMPENSASI_TUNAI' AND v_jenis_penyelesaian <> 'KOMPENSASI_TUNAI')
        OR (NEW.jenis_catatan = 'PENGGANTIAN_BARANG' AND v_jenis_penyelesaian <> 'PENGGANTIAN_BARANG') THEN

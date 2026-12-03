@@ -16,7 +16,7 @@ public class Petugas extends Pengguna {
 
     @Override
     public String getNamaPeran() {
-        return "Petugas / Kasir";
+        return "Petugas";
     }
 
     @Override

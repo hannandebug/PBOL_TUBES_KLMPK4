@@ -25,7 +25,7 @@ public class DashboardPetugasFrame extends JFrame {
     private final PanelRefundKasir panelRefund = new PanelRefundKasir();
 
     public DashboardPetugasFrame() {
-        super("RapiWash — Kasir");
+        super("RapiWash — Petugas");
         setSize(1200, 740);
         setMinimumSize(new Dimension(1020, 640));
         setLocationRelativeTo(null);
@@ -39,7 +39,7 @@ public class DashboardPetugasFrame extends JFrame {
         JPanel root = new JPanel(new BorderLayout());
         root.setBackground(TemaWarna.LATAR_BELAKANG);
 
-        SidebarNav sidebar = new SidebarNav("RapiWash", "Kasir & Operasional");
+        SidebarNav sidebar = new SidebarNav("RapiWash", "Panel Petugas");
         tambahNavigasi(sidebar, "Buat Pesanan", "Buat Pesanan Baru", "TRX_BARU", panelTransaksiBaru::muatDataMaster);
         tambahNavigasi(sidebar, "Pembayaran", "Konfirmasi Pembayaran", "BAYAR", panelVerifikasi::muatAntrean);
         tambahNavigasi(sidebar, "Proses Cuci", "Status Pengerjaan Cucian", "PENGERJAAN", panelPengerjaan::muatData);

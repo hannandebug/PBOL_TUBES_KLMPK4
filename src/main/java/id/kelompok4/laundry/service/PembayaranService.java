@@ -15,7 +15,7 @@ public class PembayaranService {
     private final PembayaranDAO pembayaranDAO = new PembayaranDAO();
     private final TransaksiDAO transaksiDAO = new TransaksiDAO();
 
-    // Fitur: Memproses approval pembayaran setelah kasir memverifikasi fisik uang / mutasi rekening / QRIS
+    // Fitur: Memproses approval pembayaran setelah petugas memverifikasi fisik uang / mutasi rekening / QRIS
     public PembayaranTransaksi prosesApprovePembayaran(Long idTransaksi, Long idPetugas, String metode,
                                                        BigDecimal jumlahBayar, String catatan) throws Exception {
         if (idTransaksi == null) {

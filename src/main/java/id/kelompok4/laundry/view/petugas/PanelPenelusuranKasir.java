@@ -80,7 +80,7 @@ public class PanelPenelusuranKasir extends JPanel {
                 });
             }
         } catch (Exception e) {
-            System.err.println("[PanelPenelusuranKasir] Gagal muat tugas: " + e.getMessage());
+            System.err.println("[PanelPenelusuranPetugas] Gagal muat tugas: " + e.getMessage());
         }
     }
 
@@ -130,7 +130,7 @@ public class PanelPenelusuranKasir extends JPanel {
         }
     }
 
-    // Fitur: Rincian komplain sebelum kasir mengisi hasil pengecekan
+    // Fitur: Rincian komplain sebelum petugas mengisi hasil pengecekan
     private void lihatDetail() {
         Pengaduan p = getTugasTerpilih();
         if (p == null) return;
@@ -148,7 +148,7 @@ public class PanelPenelusuranKasir extends JPanel {
             + "\n"
             + String.format("%-22s : %s\n", "Kronologi Kejadian", p.getUraianKejadian())
             + "\n"
-            + String.format("%-22s : %s\n", "Hasil Pengecekan Kasir", hasilCek)
+            + String.format("%-22s : %s\n", "Hasil Pengecekan Petugas", hasilCek)
             + "\n"
             + String.format("%-22s : %s\n", "Bukti Foto", DialogBukti.ringkasanBukti(p.getBuktiPengaduan()));
 

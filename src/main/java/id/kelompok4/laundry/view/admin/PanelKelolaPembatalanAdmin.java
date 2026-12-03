@@ -156,7 +156,7 @@ public class PanelKelolaPembatalanAdmin extends JPanel {
             try {
                 service.putuskanPembatalanAdmin(idPermohonan, setuju, SessionManager.getIdPenggunaAktif(), catatan);
                 String pesan = setuju
-                    ? "Pembatalan disetujui. Kasir kini bisa mencairkan uang refund ke pelanggan."
+                    ? "Pembatalan disetujui. Petugas kini bisa mencairkan uang refund ke pelanggan."
                     : "Pengajuan pembatalan ditolak.";
                 JOptionPane.showMessageDialog(this, pesan, "Berhasil", JOptionPane.INFORMATION_MESSAGE);
                 muatData();

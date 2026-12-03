@@ -80,7 +80,7 @@ public class PembatalanRefundService {
         return ok;
     }
 
-    // Fitur: Petugas kasir menyerahkan uang refund kepada pelanggan dan mencatat metode penyerahan
+    // Fitur: Petugas menyerahkan uang refund kepada pelanggan dan mencatat metode penyerahan
     public boolean eksekusiBayarRefundKasir(Long idPengembalian, String metode, Long idPetugas) throws SQLException {
         if (metode == null || metode.trim().isEmpty()) {
             throw new IllegalArgumentException("Metode pengembalian dana harus dipilih (TUNAI / TRANSFER / QRIS).");

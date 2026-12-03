@@ -305,12 +305,12 @@ public class PanelPengaduanPelanggan extends JPanel {
         try {
             PenyelesaianPengaduan solusi = pengaduanService.cariPenyelesaian(idPengaduan);
             if (solusi == null) {
-                JOptionPane.showMessageDialog(this, "Belum ada solusi yang dikirim oleh pemilik gerai.", "Info", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Belum ada solusi yang dikirim oleh Admin.", "Info", JOptionPane.INFORMATION_MESSAGE);
                 return;
             }
             if (!"MENUNGGU".equalsIgnoreCase(solusi.getStatusPersetujuan())) {
                 JOptionPane.showMessageDialog(this,
-                    "Belum ada solusi baru yang perlu ditanggapi. Pemilik gerai akan mengirimkan solusi berikutnya jika diperlukan.",
+                    "Belum ada solusi baru yang perlu ditanggapi. Admin akan mengirimkan solusi berikutnya jika diperlukan.",
                     "Tidak Ada Tanggapan Baru",
                     JOptionPane.INFORMATION_MESSAGE
                 );
@@ -318,7 +318,7 @@ public class PanelPengaduanPelanggan extends JPanel {
             }
 
             String pesan = String.format(
-                "Solusi dari Pemilik Gerai:\n\n" +
+                "Solusi dari Admin:\n\n" +
                 "Bentuk Solusi  : %s\n" +
                 "Penjelasan     : %s\n" +
                 "Ganti Rugi     : %s\n" +
@@ -338,7 +338,7 @@ public class PanelPengaduanPelanggan extends JPanel {
             } else if (opsi == JOptionPane.NO_OPTION) {
                 pengaduanService.responPelanggan(solusi.getIdPenyelesaian(), idPengaduan, false);
                 JOptionPane.showMessageDialog(this,
-                    "Anda menolak usulan ini. Pengaduan dikirim kembali ke pemilik gerai untuk ditindaklanjuti.",
+                    "Anda menolak usulan ini. Pengaduan dikirim kembali ke Admin untuk ditindaklanjuti.",
                     "Solusi Ditolak",
                     JOptionPane.INFORMATION_MESSAGE
                 );

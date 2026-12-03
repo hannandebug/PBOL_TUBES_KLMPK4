@@ -21,7 +21,7 @@
 RapiWash membantu operasional laundry dalam satu aplikasi desktop: mulai dari
 pencatatan pesanan dan pembayaran, pemantauan pengerjaan, hingga penanganan
 pengaduan dan laporan. Antarmuka menyediakan alur kerja yang berbeda untuk
-Admin, Petugas/Kasir, dan Pelanggan.
+Admin, Petugas, dan Pelanggan.
 
 ## Anggota Kelompok 4
 
@@ -37,7 +37,7 @@ Admin, Petugas/Kasir, dan Pelanggan.
 | Peran | Fitur |
 |---|---|
 | **Admin** | Ringkasan operasional, pengelolaan layanan/paket/tarif dan akun petugas, penanganan pengaduan, persetujuan pembatalan/refund, serta laporan. |
-| **Petugas/Kasir** | Pencatatan transaksi, verifikasi pembayaran, cetak struk, pembaruan status pengerjaan, pencatatan pengambilan, penelusuran pengaduan, dan pencairan refund. |
+| **Petugas** | Pencatatan transaksi, verifikasi pembayaran, cetak struk, pembaruan status pengerjaan, pencatatan pengambilan, penelusuran pengaduan, dan pencairan refund. |
 | **Pelanggan** | Registrasi, katalog tarif, riwayat pesanan, pengajuan pengaduan dan pembatalan, serta tanggapan atas solusi yang diajukan Admin. |
 
 Pembayaran Tunai, Transfer, dan QRIS dicatat dan diverifikasi oleh Petugas.
@@ -126,7 +126,7 @@ kontrak antar-layer dijaga melalui method publik service dan DAO.
 | Konsep OOP | Fitur Terkait | File & Class Implementasi | Penjelasan Implementasi |
 |---|---|---|---|
 | Abstract class | Manajemen Akun | `model/Pengguna.java` — `public abstract class Pengguna` dengan `public abstract String getNamaPeran()` dan `public abstract String getDeskripsiPeran()` | Induk menetapkan "apa" yang harus dimiliki setiap pengguna, sementara "bagaimana"nya diisi oleh subclass. |
-| Interface kontrak | Pembayaran & Struk | `model/MetodePembayaran.java` — `getKodeMetode()`, `getNamaTampilan()`, `getPetunjukVerifikasiKasir()`; diimplementasikan `model/PembayaranTunai.java`, `model/PembayaranTransfer.java`, `model/PembayaranQRIS.java`; dipakai `view/petugas/PanelVerifikasiPembayaran.java` | Ketiga metode memberi petunjuk verifikasi lewat kontrak yang sama, sehingga panel kasir cukup memanggil `getPetunjukVerifikasiKasir()` pada objek `MetodePembayaran` yang dipilih. |
+| Interface kontrak | Pembayaran & Struk | `model/MetodePembayaran.java` — `getKodeMetode()`, `getNamaTampilan()`, `getPetunjukVerifikasiKasir()`; diimplementasikan `model/PembayaranTunai.java`, `model/PembayaranTransfer.java`, `model/PembayaranQRIS.java`; dipakai `view/petugas/PanelVerifikasiPembayaran.java` | Ketiga metode memberi petunjuk verifikasi lewat kontrak yang sama, sehingga Petugas cukup memanggil `getPetunjukVerifikasiKasir()` pada objek `MetodePembayaran` yang dipilih. |
 | Abstraksi lapisan service | Transaksi Laundry | `view/petugas/PanelTransaksiBaru.java` memanggil `transaksiService.hitungBiaya(...)` dan `buatTransaksiBaru(...)` dari `service/TransaksiService.java` | Panel tidak menulis SQL dan tidak menghitung ulang aturan minimum berat; semua aturan ada di service. |
 | Abstraksi akses data | Pengaduan & Bukti Foto | `view/pelanggan/PanelPengaduanPelanggan.java` → `service/PengaduanService.java` → `dao/PengaduanDAO.java` → `model/Pengaduan.java` | Perubahan query MySQL hanya menyentuh DAO. Service menjaga validasi (misalnya kronologi wajib diisi), model tetap menjadi entitas murni. |
 | Abstraksi utilitas | Pembayaran & Struk | `util/CetakStrukUtil.java` — `susunTeksStruk(TransaksiLaundry, PembayaranTransaksi)`, `cetakKePrinter(Component, String)` | Format struk dan proses cetak dipusatkan, sehingga panel riwayat dan panel verifikasi memakai keluaran yang sama. |

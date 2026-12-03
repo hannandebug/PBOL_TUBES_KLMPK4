@@ -87,7 +87,7 @@ public class PengaduanService {
         return pengaduanDAO.ambilTugasPenelusuranPetugas();
     }
 
-    // Fitur: Ambil satu pengaduan untuk dialog rincian (Kasir/Admin)
+    // Fitur: Ambil satu pengaduan untuk dialog rincian (Petugas/Admin)
     public Pengaduan cariPengaduanBerdasarkanId(Long idPengaduan) throws SQLException {
         if (idPengaduan == null) return null;
         return pengaduanDAO.cariBerdasarkanId(idPengaduan);
