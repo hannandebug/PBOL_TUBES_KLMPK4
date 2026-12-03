@@ -144,7 +144,9 @@ public class PanelPengambilanCucian extends JPanel {
         pnlRiwayat.add(TemaWarna.bungkusTabel(tabelRiwayat), BorderLayout.CENTER);
 
         JPanel pnlCatatan = new JPanel(new BorderLayout(0, 6));
-        pnlCatatan.add(new JLabel("Catatan Penyerahan"), BorderLayout.NORTH);
+        JLabel lblCatatan = new JLabel("Catatan Penyerahan");
+        lblCatatan.setBorder(new EmptyBorder(0, 16, 0, 0));
+        pnlCatatan.add(lblCatatan, BorderLayout.NORTH);
         pnlCatatan.add(new JScrollPane(txtCatatan), BorderLayout.CENTER);
         pnlRiwayat.add(pnlCatatan, BorderLayout.SOUTH);
 
