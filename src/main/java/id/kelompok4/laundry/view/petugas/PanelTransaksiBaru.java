@@ -59,13 +59,14 @@ public class PanelTransaksiBaru extends JPanel {
         rootForm.setOpaque(false);
 
         // Fitur: Isi Data Pesanan
-        PanelKartu pnlKiri = new PanelKartu(new BorderLayout(0, 14), 22);
+        PanelKartu pnlKiri = new PanelKartu(new BorderLayout(0, 16), 22);
         pnlKiri.add(TemaWarna.buatJudulBagian("Data Cucian Pelanggan"), BorderLayout.NORTH);
 
         JPanel formFields = new JPanel(new GridBagLayout());
         formFields.setOpaque(false);
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.WEST;
         gbc.insets = new Insets(6, 4, 6, 4);
 
         int row = 0;
@@ -126,39 +127,51 @@ public class PanelTransaksiBaru extends JPanel {
         row++;
 
         // Fitur: Setujui Biaya Minimum
-        gbc.gridx = 0; gbc.gridy = row; gbc.gridwidth = 2;
+        gbc.gridx = 1; gbc.gridy = row; gbc.weightx = 0.65; gbc.gridwidth = 1; gbc.anchor = GridBagConstraints.WEST;
         chkSetujuMinimum.setFont(TemaWarna.FONT_KECIL);
         chkSetujuMinimum.setForeground(TemaWarna.TEKS_GELAP);
         chkSetujuMinimum.setOpaque(false);
         chkSetujuMinimum.setEnabled(false);
+        chkSetujuMinimum.setMargin(new Insets(0, 0, 0, 0));
         chkSetujuMinimum.addActionListener(e -> updateTarifDanHitung());
         formFields.add(chkSetujuMinimum, gbc);
-        gbc.gridwidth = 1;
         row++;
 
         // Fitur: Tambahkan Catatan Transaksi
+        gbc.insets = new Insets(6, 4, 0, 4);
         gbc.gridx = 0; gbc.gridy = row; gbc.weightx = 0.35; gbc.anchor = GridBagConstraints.NORTHWEST;
         JLabel lblCat = buatLabel("Catatan");
-        lblCat.setBorder(new EmptyBorder(6, 0, 0, 0));
+        lblCat.setBorder(new EmptyBorder(8, 0, 0, 0));
         formFields.add(lblCat, gbc);
-        gbc.gridx = 1; gbc.weightx = 0.65; gbc.anchor = GridBagConstraints.CENTER;
+        gbc.gridx = 1; gbc.weightx = 0.65; gbc.anchor = GridBagConstraints.NORTHWEST;
+        txtCatatan.setFont(TemaWarna.FONT_REGULER);
         txtCatatan.setLineWrap(true);
         txtCatatan.setWrapStyleWord(true);
+        txtCatatan.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
         TemaWarna.aturPlaceholder(txtCatatan, "Misal: pisahkan baju putih, ada kancing lepas...");
-        JScrollPane scrollCat = new JScrollPane(txtCatatan);
-        scrollCat.setPreferredSize(new Dimension(200, 74));
+        JScrollPane scrollCat = new JScrollPane(
+            txtCatatan,
+            ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
+            ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
+        );
+        scrollCat.setPreferredSize(new Dimension(200, 96));
+        scrollCat.setMinimumSize(new Dimension(200, 84));
         formFields.add(scrollCat, gbc);
 
-        pnlKiri.add(formFields, BorderLayout.CENTER);
+        JPanel pnlFormWrapper = new JPanel(new BorderLayout());
+        pnlFormWrapper.setOpaque(false);
+        pnlFormWrapper.add(formFields, BorderLayout.NORTH);
+        pnlKiri.add(pnlFormWrapper, BorderLayout.CENTER);
         rootForm.add(pnlKiri);
 
         // Fitur: Lihat Ringkasan Biaya
-        PanelKartu pnlKanan = new PanelKartu(new BorderLayout(0, 16), 24);
+        PanelKartu pnlKanan = new PanelKartu(new BorderLayout(0, 16), 22);
         pnlKanan.add(TemaWarna.buatJudulBagian("Ringkasan Biaya"), BorderLayout.NORTH);
 
         JPanel pnlRincian = new JPanel();
         pnlRincian.setLayout(new BoxLayout(pnlRincian, BoxLayout.Y_AXIS));
         pnlRincian.setOpaque(false);
+        pnlRincian.setBorder(new EmptyBorder(6, 0, 0, 0));
 
         lblTarifPerKg.setFont(TemaWarna.FONT_BOLD);
         lblTarifPerKg.setForeground(TemaWarna.TEKS_GELAP);
@@ -172,6 +185,7 @@ public class PanelTransaksiBaru extends JPanel {
 
         JSeparator sep = new JSeparator();
         sep.setForeground(TemaWarna.ABU_BORDER);
+        sep.setAlignmentX(Component.LEFT_ALIGNMENT);
         sep.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
         pnlRincian.add(sep);
         pnlRincian.add(Box.createVerticalStrut(16));
@@ -179,7 +193,7 @@ public class PanelTransaksiBaru extends JPanel {
         lblTotalBiaya.setFont(new Font("Segoe UI", Font.BOLD, 30));
         lblTotalBiaya.setForeground(TemaWarna.AMALFI_TILE);
         pnlRincian.add(buatBarisRincian("Total Bayar", lblTotalBiaya));
-        pnlRincian.add(Box.createVerticalStrut(24));
+        pnlRincian.add(Box.createVerticalStrut(20));
 
         JPanel pnlInfo = new JPanel(new BorderLayout());
         pnlInfo.setBackground(TemaWarna.LATAR_BELAKANG);
@@ -187,6 +201,7 @@ public class PanelTransaksiBaru extends JPanel {
             BorderFactory.createLineBorder(TemaWarna.ABU_BORDER, 1),
             new EmptyBorder(12, 14, 12, 14)
         ));
+        pnlInfo.setAlignmentX(Component.LEFT_ALIGNMENT);
         pnlInfo.setMaximumSize(new Dimension(Integer.MAX_VALUE, 90));
         JLabel lblInfoMin = new JLabel("<html><body style='color:#64748B; font-size:11px; line-height:1.4;'>" +
                                        "• Minimal tagihan cucian adalah <b>2 kg</b>.<br>" +
@@ -194,6 +209,7 @@ public class PanelTransaksiBaru extends JPanel {
                                        "</body></html>");
         pnlInfo.add(lblInfoMin, BorderLayout.CENTER);
         pnlRincian.add(pnlInfo);
+        pnlRincian.add(Box.createVerticalGlue());
 
         pnlKanan.add(pnlRincian, BorderLayout.CENTER);
 
@@ -203,7 +219,7 @@ public class PanelTransaksiBaru extends JPanel {
         pnlKanan.add(btnSimpanTrx, BorderLayout.SOUTH);
 
         rootForm.add(pnlKanan);
-        add(rootForm, BorderLayout.CENTER);
+        add(rootForm, BorderLayout.NORTH);
     }
 
     private JLabel buatLabel(String teks) {
@@ -214,9 +230,11 @@ public class PanelTransaksiBaru extends JPanel {
     }
 
     private JPanel buatBarisRincian(String label, JLabel nilai) {
-        JPanel p = new JPanel(new BorderLayout());
+        JPanel p = new JPanel(new BorderLayout(12, 0));
         p.setOpaque(false);
-        p.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
+        p.setAlignmentX(Component.LEFT_ALIGNMENT);
+        int tinggi = Math.max(36, nilai.getPreferredSize().height + 4);
+        p.setMaximumSize(new Dimension(Integer.MAX_VALUE, tinggi));
         JLabel lbl = new JLabel(label);
         lbl.setFont(TemaWarna.FONT_REGULER);
         lbl.setForeground(TemaWarna.ABU_TEKS);

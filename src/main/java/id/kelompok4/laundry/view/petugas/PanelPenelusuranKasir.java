@@ -92,18 +92,49 @@ public class PanelPenelusuranKasir extends JPanel {
             return;
         }
 
-        Long idPengaduan = (Long) modelTugas.getValueAt(baris, 0);
-        String noPengaduan = (String) modelTugas.getValueAt(baris, 1);
+        int barisModel = tabelTugas.convertRowIndexToModel(baris);
+        Long idPengaduan = (Long) modelTugas.getValueAt(barisModel, 0);
+        String noPengaduan = (String) modelTugas.getValueAt(barisModel, 1);
 
-        String hasil = JOptionPane.showInputDialog(this,
-            "Catat hasil pengecekan di gerai untuk komplain " + noPengaduan + ":",
+        JTextArea txtHasil = new JTextArea(5, 38);
+        txtHasil.setFont(TemaWarna.FONT_REGULER);
+        txtHasil.setLineWrap(true);
+        txtHasil.setWrapStyleWord(true);
+        txtHasil.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
+        TemaWarna.aturPlaceholder(txtHasil, "Tuliskan hasil pengecekan barang di gerai...");
+
+        JScrollPane scrollHasil = new JScrollPane(
+            txtHasil,
+            ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
+            ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
+        );
+        scrollHasil.setPreferredSize(new Dimension(400, 130));
+        scrollHasil.setMinimumSize(new Dimension(360, 110));
+
+        JPanel pnlInput = new JPanel(new BorderLayout(0, 8));
+        pnlInput.setOpaque(false);
+        JLabel lblPrompt = new JLabel("Catat hasil pengecekan di gerai untuk komplain " + noPengaduan + ":");
+        lblPrompt.setFont(TemaWarna.FONT_REGULER);
+        lblPrompt.setForeground(TemaWarna.TEKS_GELAP);
+        pnlInput.add(lblPrompt, BorderLayout.NORTH);
+        pnlInput.add(scrollHasil, BorderLayout.CENTER);
+
+        int opsi = JOptionPane.showConfirmDialog(
+            this,
+            pnlInput,
             "Hasil Pengecekan",
+            JOptionPane.OK_CANCEL_OPTION,
             JOptionPane.PLAIN_MESSAGE
         );
 
-        if (hasil != null && !hasil.trim().isEmpty()) {
+        if (opsi == JOptionPane.OK_OPTION) {
+            String hasil = txtHasil.getText().trim();
+            if (hasil.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Hasil pengecekan wajib diisi.", "Validasi", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
             try {
-                pengaduanService.isiHasilPenelusuran(idPengaduan, hasil.trim(), SessionManager.getIdPenggunaAktif());
+                pengaduanService.isiHasilPenelusuran(idPengaduan, hasil, SessionManager.getIdPenggunaAktif());
                 JOptionPane.showMessageDialog(this, "Hasil pengecekan berhasil disimpan.", "Berhasil", JOptionPane.INFORMATION_MESSAGE);
                 muatData();
             } catch (Exception ex) {
